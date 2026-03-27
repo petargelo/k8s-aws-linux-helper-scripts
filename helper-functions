@@ -1,0 +1,16 @@
+# kubectl configuration
+alias k=kubectl
+complete -o default -F __start_kubectl k
+
+# AWS cli configuration
+# Switch CLI profiles using interactive UI
+function awsc() {
+  export AWS_PROFILE="$(aws configure list-profiles | fzf)"
+  echo "Switched to profile ""$AWS_PROFILE""."
+}
+
+#Switch kubernetes context using interactive UI
+function ctx(){
+  kubectl config use-context "$(kubectl config get-contexts --output='name' | fzf)"
+  echo "Switched to context ""$(kubectl config current-context)" 
+}
